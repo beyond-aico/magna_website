@@ -1,7 +1,22 @@
 import { motion } from 'framer-motion';
 import heroBg from '../assets/hero-bg.png'; 
+import React from 'react';
 
 export default function Hero() {
+  
+  // Smooth scroll function identical to the one in Navbar
+  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, targetId: string) => {
+    e.preventDefault(); 
+    const targetElement = document.getElementById(targetId);
+
+    if (targetElement) {
+      window.scrollTo({
+        top: targetElement.offsetTop - 80, // 80px offset so the Navbar doesn't cover the title
+        behavior: 'smooth',
+      });
+    }
+  };
+
   return (
     <section id="home" className="relative min-h-[calc(100vh-5rem)] flex items-center mt-20 overflow-hidden bg-gray-50">
       <motion.div 
@@ -32,9 +47,27 @@ export default function Hero() {
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             className="flex flex-col sm:flex-row gap-4"
           >
-            <a href="#solutions" className="bg-mesGreen text-white px-8 py-4 rounded-lg font-bold shadow-lg text-center hover:bg-green-700 transition-all">
+            {/* Smooth Scrolling "Solutions" Button with Tap Animation */}
+            <motion.a 
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95, opacity: 0.8 }}
+              href="#solutions" 
+              onClick={(e) => handleSmoothScroll(e, 'solutions')}
+              className="bg-mesGreen text-white px-8 py-4 rounded-lg font-bold shadow-lg text-center hover:bg-green-700 transition-all cursor-pointer"
+            >
               Solutions We Provide
-            </a>
+            </motion.a>
+            
+            {/* Smooth Scrolling "Who we are" Button with Tap Animation */}
+            <motion.a 
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95, opacity: 0.8 }}
+              href="#about" 
+              onClick={(e) => handleSmoothScroll(e, 'about')}
+              className="bg-mesBlue text-white px-8 py-4 rounded-lg font-bold shadow-lg text-center hover:opacity-90 transition-all cursor-pointer"
+            >
+              Who we are
+            </motion.a>
           </motion.div>
         </div>
       </div>

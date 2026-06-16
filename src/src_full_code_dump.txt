@@ -160,82 +160,34 @@ PATH: .\components\About.tsx
 import { motion } from 'framer-motion';
 
 export default function About() {
-  const coreValues = [
-    { title: "Innovation", desc: "Evolving and adapting to provide cutting-edge solutions." },
-    { title: "Excellence", desc: "Striving for the highest standards, ensuring satisfaction." },
-    { title: "Transparency", desc: "Operating with honesty, integrity, and clear communication." },
-    { title: "Agile", desc: "Round-the-clock support for seamless operations." },
-  ];
-
   return (
     <section id="about" className="py-24 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl font-extrabold text-mesBlue mb-4 tracking-tight">About Us</h2>
-          <div className="w-24 h-1.5 bg-mesGreen mx-auto rounded-full"></div>
-        </motion.div>
-
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          
-          {/* Left Column sliding from left */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.8 }}
-          >
-            <h3 className="text-3xl font-bold text-mesBlue mb-6 leading-snug">
-              A Legacy of <span className="text-mesGreen">Environmental Excellence</span>
-            </h3>
+          <motion.div initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
+            <h2 className="text-4xl font-extrabold text-mesBlue mb-6 tracking-tight">Our Purpose</h2>
+            <div className="w-20 h-1.5 bg-mesGreen mb-6 rounded-full"></div>
             <p className="text-gray-600 mb-6 leading-relaxed text-lg">
-              Founded by <strong>Engineer Ahmed Magrabi</strong>, Magna Environmental Solutions brings a strong team with almost <strong>65 years of combined experience</strong> in the field, enriched with multiple international experiences.
+              With a growing population and scarcity resources, not sure of water, wastewater, and waste management can be challenging.
             </p>
-            <div className="bg-gradient-to-r from-green-50 to-white rounded-xl p-6 border-l-4 border-mesGreen shadow-sm">
-              <h4 className="font-bold text-mesBlue mb-2 text-lg">Regional Presence</h4>
+            <p className="text-gray-600 leading-relaxed text-lg">
+              At Magna Environmental Solutions, our commitment to future through innovative solutions for water, wastewater, and waste management. Ensure health communities. We are dedicated to developing and implementing technologies that address these challenges while protecting the environment for generations to come.
+            </p>
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="bg-gray-50 p-10 rounded-3xl border border-gray-100 shadow-lg relative">
+            <div className="absolute top-0 right-0 w-24 h-24 bg-mesGreen/10 rounded-bl-full"></div>
+            <h3 className="text-3xl font-bold text-mesBlue mb-4">The Challenge: <br/><span className="text-mesGreen">A World in Need</span></h3>
+            <div className="mt-8">
+              <h4 className="text-xl font-bold text-gray-800 mb-2">MES Solutions</h4>
               <p className="text-gray-600">
-                Proud to have a strong regional presence across the MENA region with key offices in <strong>Cairo, Riyadh, Dubai, & Alexandria</strong>[cite: 31].
+                Magna Environmental Solutions Specialized in Water, wastewater, and Waste management technologies.
               </p>
             </div>
           </motion.div>
-
-          {/* Right Column: Core Values Grid */}
-          <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-            variants={{
-              hidden: { opacity: 0 },
-              visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
-            }}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-6"
-          >
-            {coreValues.map((value, index) => (
-              <motion.div 
-                key={index} 
-                variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: { opacity: 1, y: 0 }
-                }}
-                whileHover={{ scale: 1.03, y: -5 }}
-                className="bg-gray-50 p-6 rounded-2xl border border-gray-100 hover:shadow-lg hover:border-mesGreen/30 transition-all cursor-default"
-              >
-                <div className="w-10 h-10 bg-mesBlue/10 rounded-lg flex items-center justify-center mb-4">
-                  <div className="w-4 h-4 bg-mesGreen rounded-sm"></div>
-                </div>
-                <h4 className="text-xl font-bold text-mesBlue mb-2">{value.title}</h4>
-                <p className="text-gray-600 text-sm leading-relaxed">{value.desc}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-
         </div>
+
       </div>
     </section>
   );
@@ -251,109 +203,41 @@ import { motion } from 'framer-motion';
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-24 bg-mesBlue text-white relative overflow-hidden">
-      
-      {/* Background subtle elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-mesGreen rounded-full mix-blend-multiply filter blur-[100px] opacity-30 pointer-events-none"></div>
-      
+    <section id="contact" className="pt-24 pb-12 bg-mesBlue text-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
           
-          {/* Left Column */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-4xl font-extrabold mb-6 tracking-tight">Get In Touch</h2>
-            <p className="text-blue-100 mb-10 text-lg leading-relaxed font-light">
-              Ready to discuss your environmental projects? Our team of experts across the MENA region is here to help you build sustainable solutions.
-            </p>
-            
-            <div className="space-y-8">
-              <div className="flex items-center space-x-6">
-                <div className="w-14 h-14 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-sm border border-white/20">
-                  <span className="font-bold text-mesGreen text-xl">P</span>
-                </div>
-                <div>
-                  <p className="text-sm text-blue-200 uppercase tracking-wider mb-1">Phone</p>
-                  <p className="text-xl font-semibold">+201226661170 [cite: 223]</p>
-                </div>
-              </div>
-              
-              <div className="flex items-center space-x-6">
-                <div className="w-14 h-14 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-sm border border-white/20">
-                  <span className="font-bold text-mesGreen text-xl">E</span>
-                </div>
-                <div>
-                  <p className="text-sm text-blue-200 uppercase tracking-wider mb-1">Email</p>
-                  <p className="text-xl font-semibold">info@magnaenviro.com [cite: 227]</p>
-                </div>
-              </div>
-              
-              <div className="flex items-center space-x-6">
-                <div className="w-14 h-14 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-sm border border-white/20">
-                  <span className="font-bold text-mesGreen text-xl">W</span>
-                </div>
-                <div>
-                  <p className="text-sm text-blue-200 uppercase tracking-wider mb-1">Website</p>
-                  <p className="text-xl font-semibold">www.magnaenviro.com [cite: 225]</p>
-                </div>
-              </div>
-            </div>
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <h3 className="text-2xl font-bold text-white mb-6">Contact Us</h3>
+            <ul className="space-y-4 text-blue-100">
+              <li className="flex items-start"><span className="text-mesGreen mr-3 font-bold">📍</span> 13 Abd El-Khalik Tharwat, Marouf, Qasr El Nil, Cairo Governorate 11599</li>
+              <li className="flex items-start"><span className="text-mesGreen mr-3 font-bold">📞</span> +201226661170</li>
+              <li className="flex items-start"><span className="text-mesGreen mr-3 font-bold">✉️</span> info@magnaenviro.com</li>
+            </ul>
           </motion.div>
 
-          {/* Right Column: Form */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="bg-white rounded-3xl p-10 shadow-2xl text-gray-800"
-          >
-            <h3 className="text-3xl font-bold text-mesBlue mb-8">Send us a message</h3>
-            <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
-                <input 
-                  type="text" 
-                  className="w-full px-5 py-4 bg-gray-50 rounded-xl border border-gray-200 focus:ring-2 focus:ring-mesGreen focus:border-transparent outline-none transition-all"
-                  placeholder="John Doe"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
-                <input 
-                  type="email" 
-                  className="w-full px-5 py-4 bg-gray-50 rounded-xl border border-gray-200 focus:ring-2 focus:ring-mesGreen focus:border-transparent outline-none transition-all"
-                  placeholder="john@example.com"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Message</label>
-                <textarea 
-                  rows={4}
-                  className="w-full px-5 py-4 bg-gray-50 rounded-xl border border-gray-200 focus:ring-2 focus:ring-mesGreen focus:border-transparent outline-none transition-all resize-none"
-                  placeholder="How can we help you?"
-                ></textarea>
-              </div>
-              <motion.button 
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                type="submit"
-                className="w-full bg-mesGreen text-white font-bold text-lg py-4 px-6 rounded-xl shadow-lg hover:bg-green-700 transition-colors mt-4"
-              >
-                Send Message
-              </motion.button>
-            </form>
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
+            <h3 className="text-2xl font-bold text-white mb-6">Company</h3>
+            <ul className="space-y-3 text-blue-100">
+              <li><a href="#about" className="hover:text-mesGreen transition-colors">About Us</a></li>
+              <li><a href="#contact" className="hover:text-mesGreen transition-colors">Contact Us</a></li>
+            </ul>
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.4 }}>
+            <h3 className="text-2xl font-bold text-white mb-6">Services</h3>
+            <ul className="space-y-3 text-blue-100">
+              <li><a href="#solutions" className="hover:text-mesGreen transition-colors">Equipment Supply</a></li>
+              <li><a href="#solutions" className="hover:text-mesGreen transition-colors">Potable Water TP</a></li>
+              <li><a href="#solutions" className="hover:text-mesGreen transition-colors">Municipal wastewater TP</a></li>
+              <li><a href="#solutions" className="hover:text-mesGreen transition-colors">Waste management</a></li>
+            </ul>
           </motion.div>
 
         </div>
         
-        <div className="mt-24 pt-8 border-t border-white/20 text-center text-blue-200 text-sm">
-          <p>© {new Date().getFullYear()} Magna Environmental Solutions. All rights reserved.</p>
+        <div className="pt-8 border-t border-white/20 text-center text-blue-200 text-sm">
+          <p>All Rights are reserved to MES {new Date().getFullYear()}</p>
         </div>
       </div>
     </section>
@@ -367,74 +251,43 @@ PATH: .\components\Hero.tsx
 ############################################################
 
 import { motion } from 'framer-motion';
-import heroBg from '../assets/hero-bg.png'; // هنا هتستخدم الصورة الفاتحة اللي اختارتها
+import heroBg from '../assets/hero-bg.png'; 
 
 export default function Hero() {
   return (
-    // استخدمنا mt-20 عشان ننزل السكشن تحت الـ Navbar بالظبط ونفصل بينهم تماماً
     <section id="home" className="relative min-h-[calc(100vh-5rem)] flex items-center mt-20 overflow-hidden bg-gray-50">
-      
-      {/* Animated Background Image - بدون الطبقة الزرقاء الغامقة */}
       <motion.div 
         animate={{ scale: [1, 1.05, 1] }}
         transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
         className="absolute inset-0 z-0"
       >
-        <img 
-          src={heroBg} 
-          alt="Water Treatment Facility" 
-          className="w-full h-full object-cover"
-        />
-        {/* تدرج أبيض شفاف من الشمال بس عشان الكلام يبقى مقروء، وباقي الصورة تفضل بطبيعتها */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white/70 via-white/50 to-transparent"></div>
+        <img src={heroBg} alt="Environment" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/70 to-transparent"></div>
       </motion.div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         <div className="max-w-3xl">
-          
           <motion.h1 
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="text-5xl md:text-6xl font-extrabold text-mesBlue tracking-tight mb-6 leading-tight drop-shadow-sm"
+            className="text-5xl md:text-6xl font-extrabold text-mesBlue tracking-tight mb-8 leading-tight"
           >
-            Sustainable Solutions for a <br />
-            <span className="text-mesGreen">Better Environment</span>
+            It is the time to change <br />
+            <span className="text-mesGreen">our way of thinking</span> <br />
+            about environment
           </motion.h1>
-          
-          <motion.p 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-            className="mt-4 text-xl text-gray-700 mb-10 leading-relaxed"
-          >
-            Specialized in Water, wastewater, and Waste management technologies. Integrating advanced technologies to deliver efficient, and reliable treatment solutions.
-          </motion.p>
           
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
+            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             className="flex flex-col sm:flex-row gap-4"
           >
-            <motion.a 
-              whileHover={{ scale: 1.05, backgroundColor: "#226a42" }}
-              whileTap={{ scale: 0.95 }}
-              href="#services" 
-              className="bg-mesGreen text-white px-8 py-4 rounded-lg font-bold shadow-lg text-center"
-            >
-              Explore Our Services
-            </motion.a>
-            <motion.a 
-              whileHover={{ scale: 1.05, backgroundColor: "rgba(30, 72, 143, 0.05)" }}
-              whileTap={{ scale: 0.95 }}
-              href="#about" 
-              className="bg-transparent text-mesBlue border-2 border-mesBlue px-8 py-4 rounded-lg font-bold text-center"
-            >
-              About MES
-            </motion.a>
+            <a href="#solutions" className="bg-mesGreen text-white px-8 py-4 rounded-lg font-bold shadow-lg text-center hover:bg-green-700 transition-all">
+              Solutions We Provide
+            </a>
           </motion.div>
-
         </div>
       </div>
     </section>
@@ -448,50 +301,74 @@ PATH: .\components\Navbar.tsx
 ############################################################
 
 import logo from '../assets/mes-logo.png'; 
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState } from 'react';
 
 export default function Navbar() {
-const links = [
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const links = [
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About Us' },
-    { id: 'services', label: 'Services' },
+    { id: 'services', label: 'Services' }, // We will handle this ID programmatically below
     { id: 'projects', label: 'Projects' },
     { id: 'products', label: 'Products' }
   ];
 
-  return (
-    <nav className="fixed w-full top-0 z-50 h-20 overflow-hidden shadow-lg bg-mesBlue">
-      
-      {/* 1. Deep Water Background Gradient (المياه العميقة اللي بتتحرك في الخلفية بالكامل) */}
-      <motion.div
-        className="absolute inset-0 z-0"
-        style={{
-          background: "linear-gradient(270deg, #1E488F, #2E8B57, #153263, #1E488F)",
-          backgroundSize: "300% 300%",
-        }}
-        animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
-        transition={{ duration: 30, ease: "linear", repeat: Infinity }}
-      />
+  // Function for Smooth/Fading Scroll
+  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, linkId: string) => {
+    e.preventDefault(); // Prevent sudden jump
+    setIsMobileMenuOpen(false); // Close the mobile menu automatically upon clicking a link
 
-      {/* 2. Full-height Flowing Waves (أمواج بيضاء شفافة بتجري على مساحة الـ Navbar كلها) */}
-      <div className="absolute inset-0 z-0 pointer-events-none flex items-center overflow-hidden mix-blend-overlay opacity-30">
+    // Fix for services button: if services is clicked, route to solutions section
+    const targetId = linkId === 'services' ? 'solutions' : linkId;
+    const targetElement = document.getElementById(targetId);
+
+    if (targetElement) {
+      // Scroll smoothly with an 80px offset (Navbar height) so it doesn't cover the section title
+      window.scrollTo({
+        top: targetElement.offsetTop - 80,
+        behavior: 'smooth',
+      });
+    }
+  };
+
+  return (
+    <nav className="fixed w-full top-0 z-50 shadow-lg">
+      
+      {/* Background Container - Locked to 80px to prevent waves from stretching down into the mobile menu */}
+      <div className="absolute top-0 left-0 w-full h-20 bg-mesBlue overflow-hidden z-0">
+        {/* 1. Deep Water Background Gradient */}
         <motion.div
-          className="absolute w-[200%] h-[150%] flex"
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{ ease: "linear", duration: 8, repeat: Infinity }}
-        >
-          <svg className="w-1/2 h-full" preserveAspectRatio="none" viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 60C200 100 400 20 600 60C800 100 1000 20 1200 60V120H0V60Z" fill="#ffffff" />
-          </svg>
-          <svg className="w-1/2 h-full" preserveAspectRatio="none" viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 60C200 100 400 20 600 60C800 100 1000 20 1200 60V120H0V60Z" fill="#ffffff" />
-          </svg>
-        </motion.div>
+          className="absolute inset-0 z-0"
+          style={{
+            background: "linear-gradient(270deg, #1E488F, #2E8B57, #153263, #1E488F)",
+            backgroundSize: "300% 300%",
+          }}
+          animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+          transition={{ duration: 30, ease: "linear", repeat: Infinity }}
+        />
+
+        {/* 2. Full-height Flowing Waves */}
+        <div className="absolute inset-0 z-0 pointer-events-none flex items-center overflow-hidden mix-blend-overlay opacity-30">
+          <motion.div
+            className="absolute w-[200%] h-[150%] flex"
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{ ease: "linear", duration: 8, repeat: Infinity }}
+          >
+            <svg className="w-1/2 h-full" preserveAspectRatio="none" viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 60C200 100 400 20 600 60C800 100 1000 20 1200 60V120H0V60Z" fill="#ffffff" />
+            </svg>
+            <svg className="w-1/2 h-full" preserveAspectRatio="none" viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 60C200 100 400 20 600 60C800 100 1000 20 1200 60V120H0V60Z" fill="#ffffff" />
+            </svg>
+          </motion.div>
+        </div>
       </div>
 
-      {/* 3. Foreground Content (المحتوى واللينكات) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 h-full">
-        <div className="flex justify-between h-full items-center">
+      {/* 3. Foreground Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="flex justify-between h-20 items-center">
           
           {/* Logo */}
           <motion.div 
@@ -499,7 +376,6 @@ const links = [
             animate={{ opacity: 1, x: 0 }}
             className="flex-shrink-0 flex items-center gap-3"
           >
-             {/* حطينا اللوجو في إطار أبيض عشان يبرز فوق المياه */}
              <div className="bg-white p-1.5 rounded-lg shadow-sm">
                <img src={logo} alt="MES Logo" className="h-9 w-auto object-contain" />
              </div>
@@ -508,20 +384,22 @@ const links = [
              </span>
           </motion.div>
           
-          {/* Links */}
+          {/* Desktop Links (Hidden on Mobile) */}
           <div className="hidden md:flex space-x-2 items-center">
             {links.map((link) => (
               <motion.a 
                 key={link.id}
                 href={`#${link.id}`} 
+                onClick={(e) => handleSmoothScroll(e, link.id)} 
                 className="relative px-5 py-2 text-white/90 font-medium group rounded-lg overflow-hidden transition-colors"
                 whileHover="hover"
+                whileTap={{ opacity: 0.5, scale: 0.95 }} 
               >
                 <span className="relative z-10 group-hover:text-mesBlue transition-colors duration-300 drop-shadow-sm font-semibold">
                   {link.label}
                 </span>
                 
-                {/* Hover Effect: موجة بيضاء بتملى الزرار */}
+                {/* Hover Effect */}
                 <motion.div 
                   className="absolute inset-0 bg-white z-0"
                   initial={{ y: "100%", borderRadius: "50% 50% 0 0" }}
@@ -539,16 +417,69 @@ const links = [
             <div className="pl-4">
               <motion.a 
                 whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                whileTap={{ scale: 0.95, opacity: 0.7 }} 
                 href="#contact" 
+                onClick={(e) => handleSmoothScroll(e, 'contact')} 
                 className="text-mesBlue bg-white font-bold px-6 py-2.5 rounded-lg shadow-lg hover:shadow-xl transition-all"
               >
                 Contact Us
               </motion.a>
             </div>
           </div>
+
+          {/* Hamburger Menu Button (Visible ONLY on Mobile) */}
+          <div className="md:hidden flex items-center">
+            <button 
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="text-white hover:text-gray-200 focus:outline-none z-20"
+            >
+              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                {isMobileMenuOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
+            </button>
+          </div>
+
         </div>
       </div>
+
+      {/* Mobile Dropdown Menu */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div 
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden relative z-0 bg-[#1A3F7A] border-t border-white/10 overflow-hidden"
+          >
+            <div className="px-4 pt-2 pb-6 space-y-2 shadow-inner">
+              {links.map((link) => (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  onClick={(e) => handleSmoothScroll(e, link.id)}
+                  className="block px-4 py-3 text-white font-medium rounded-lg hover:bg-white/10 transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+              <div className="pt-4">
+                <a
+                  href="#contact"
+                  onClick={(e) => handleSmoothScroll(e, 'contact')}
+                  className="block w-full text-center text-mesBlue bg-white font-bold px-6 py-3 rounded-lg shadow-md transition-all"
+                >
+                  Contact Us
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
     </nav>
   );
 }
@@ -727,63 +658,62 @@ PATH: .\components\Services.tsx
 import { motion } from 'framer-motion';
 
 export default function Services() {
-  const services = [
+  const solutions = [
     {
-      title: "Technology Integration",
-      description: "Integrating advanced water and wastewater technologies to deliver sustainable, efficient, and reliable treatment solutions[cite: 10].",
-      accent: "border-mesGreen",
-      bgHover: "hover:bg-mesGreen"
+      title: "Water Treatment",
+      desc: "We provide comprehensive water treatment solutions, ensuring safe and clean drinking water for communities.",
+      accent: "border-mesBlue"
     },
     {
-      title: "Project Developer",
-      description: "Developing key projects in collaboration with governmental bodies taking full ownership of the project from scratch[cite: 12].",
-      accent: "border-mesBlue",
-      bgHover: "hover:bg-mesBlue"
+      title: "Waste water Treatment",
+      desc: "Our advanced wastewater treatment processes turn used water into a valuable resource, protecting our environment.",
+      accent: "border-mesGreen"
     },
     {
-      title: "Financing Facilitation",
-      description: "Providing the full financial scope to key projects using private and public funds as capital[cite: 14].",
-      accent: "border-mesGreen",
-      bgHover: "hover:bg-mesGreen"
+      title: "Waste Management",
+      desc: "We offer sustainable waste management solutions, including responsible disposal.",
+      accent: "border-mesBlue"
     }
   ];
 
+  const categories = [
+    { title: "Potable Water Treatment Plant", items: ["Complete Plants", "Back Wash Recycling", "Compact Unit", "Sludge Mechnical Dewatering Systems"] },
+    { title: "Municipal Wastewater Treatment Plants", items: ["Complete Plants", "Compact Unit", "Sludge Mechanical Dewatering"] },
+    { title: "Waste Management", items: ["Bio-gas generation", "Fertilizer"] },
+    { title: "Instrumentation", items: ["Water Quality Measurements", "Flow Metering"] }
+  ];
+
   return (
-    <section id="services" className="py-24 bg-gray-50 overflow-hidden">
+    <section id="solutions" className="py-24 bg-gray-50 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl font-extrabold text-mesBlue mb-4 tracking-tight">Our Services</h2>
-          <div className="w-24 h-1.5 bg-mesGreen mx-auto rounded-full mb-6"></div>
-          <p className="text-gray-600 max-w-2xl mx-auto text-lg">
-            We offer a comprehensive range of services within three main lines of business to address the region's environmental challenges[cite: 8].
-          </p>
+        {/* Solutions We Provide */}
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
+          <h2 className="text-4xl font-extrabold text-mesBlue mb-4">Solutions We Provide</h2>
+          <div className="w-24 h-1.5 bg-mesGreen mx-auto rounded-full"></div>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <motion.div 
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: index * 0.2 }} 
-              whileHover={{ y: -10 }}
-              className={`group bg-white rounded-2xl p-8 shadow-md hover:shadow-2xl transition-all duration-300 border-t-4 ${service.accent}`}
-            >
-              <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-6 bg-gray-50 group-${service.bgHover} transition-colors duration-300`}>
-                <div className="w-6 h-6 rounded-sm bg-gray-300 group-hover:bg-white transition-colors duration-300"></div>
-              </div>
-              <h3 className="text-2xl font-bold text-mesBlue mb-4">{service.title}</h3>
-              <p className="text-gray-600 leading-relaxed group-hover:text-gray-800 transition-colors">
-                {service.description}
-              </p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
+          {solutions.map((sol, index) => (
+            <motion.div key={index} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.2 }} className={`bg-white rounded-2xl p-8 shadow-md border-t-4 ${sol.accent}`}>
+              <h3 className="text-2xl font-bold text-mesBlue mb-4">{sol.title}</h3>
+              <p className="text-gray-600 leading-relaxed">{sol.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Categories / Equipment Supply */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {categories.map((cat, index) => (
+            <motion.div key={index} initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: index * 0.1 }} className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+              <h4 className="font-bold text-mesGreen mb-4 text-lg border-b pb-2">{cat.title}</h4>
+              <ul className="space-y-2">
+                {cat.items.map((item, i) => (
+                  <li key={i} className="text-gray-600 text-sm flex items-center">
+                    <span className="text-mesBlue mr-2">•</span> {item}
+                  </li>
+                ))}
+              </ul>
             </motion.div>
           ))}
         </div>
